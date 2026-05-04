@@ -5,13 +5,12 @@
     <title>Happy Birthday Mom!</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS STYLES --- */
         :root {
             --primary: #ff8fa3;
             --secondary: #d4a373;
             --bg: #fdf2f2;
-            --envelope-color: #ffffff;
-            --flap-color: #ffccd5;
+            --envelope: #ffffff;
+            --flap: #ffccd5;
         }
 
         body {
@@ -25,27 +24,28 @@
             font-family: 'Poppins', sans-serif;
         }
 
+        /* The Box/Envelope Wrapper */
         .envelope-wrapper {
             position: relative;
             cursor: pointer;
-            transition: transform 0.3s ease;
             z-index: 2;
+            transition: transform 0.3s ease;
         }
 
         .envelope-wrapper:hover {
-            transform: scale(1.05);
+            transform: scale(1.02);
         }
 
         .envelope {
             position: relative;
             width: 320px;
             height: 220px;
-            background: var(--envelope-color);
-            border-radius: 0 0 10px 10px;
-            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            background: var(--envelope);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
 
-        /* The Top Flap */
+        /* Top Flap of the envelope */
         .flap {
             position: absolute;
             top: 0;
@@ -53,211 +53,213 @@
             height: 0;
             border-left: 160px solid transparent;
             border-right: 160px solid transparent;
-            border-top: 110px solid var(--flap-color);
+            border-top: 115px solid var(--flap);
             transform-origin: top;
-            transition: transform 0.6s ease;
+            transition: transform 0.7s ease;
             z-index: 5;
         }
 
-        /* The Front Pocket */
+        /* Front Pocket */
         .pocket {
             position: absolute;
             bottom: 0;
             width: 320px;
-            height: 130px;
-            background: var(--envelope-color);
-            border-radius: 0 0 10px 10px;
+            height: 135px;
+            background: var(--envelope);
+            border-radius: 0 0 15px 15px;
             z-index: 4;
-            box-shadow: 0 -5px 10px rgba(0,0,0,0.03);
+            border-top: 1px solid #f0f0f0;
         }
 
-        .click-me {
+        .instruction {
             position: absolute;
-            top: 70px;
+            top: 75px;
             width: 100%;
             text-align: center;
             color: var(--secondary);
+            font-size: 0.85rem;
             font-weight: 600;
-            font-size: 0.9rem;
             z-index: 4;
-            letter-spacing: 1px;
-            animation: pulse 2s infinite;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.5; }
-            50% { opacity: 1; }
-            100% { opacity: 0.5; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
 
-        /* The Birthday Card */
-        .birthday-card {
+        /* The Secret Card */
+        .card {
             position: absolute;
-            bottom: 20px;
+            bottom: 10px;
             left: 20px;
             width: 280px;
             height: 380px;
-            background: white;
+            background: #fff;
             border-radius: 15px;
             padding: 30px 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
             z-index: 3;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             text-align: center;
             box-sizing: border-box;
-            border: 5px solid #fff5f5;
+            border: 6px solid #fff9f9;
+            visibility: hidden;
         }
 
-        /* Open State Transitions */
+        /* Trigger styles when opened */
         .envelope-wrapper.opened .flap {
             transform: rotateX(180deg);
             z-index: 1;
         }
 
-        .envelope-wrapper.opened .birthday-card {
-            transform: translateY(-300px);
+        .envelope-wrapper.opened .card {
+            visibility: visible;
+            transform: translateY(-320px);
             z-index: 6;
         }
 
-        .envelope-wrapper.opened .click-me {
+        .envelope-wrapper.opened .instruction {
             display: none;
         }
 
-        /* Card Text Content */
-        .title {
+        /* Card Content Styles */
+        .card h2 {
             font-family: 'Dancing Script', cursive;
             color: var(--secondary);
             font-size: 1.8rem;
             margin: 0;
         }
 
-        .target {
+        .card h1 {
             font-family: 'Dancing Script', cursive;
             color: var(--primary);
-            font-size: 3.5rem;
-            margin: 10px 0;
+            font-size: 3.8rem;
+            margin: 5px 0;
         }
 
-        .divider {
-            width: 50px;
+        .line {
+            width: 40px;
             height: 2px;
-            background: #ffccd5;
+            background: var(--flap);
             margin: 15px auto;
         }
 
-        .message {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #777;
+        .text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #666;
             font-style: italic;
         }
 
-        .emoji-footer {
-            margin-top: 25px;
-            font-size: 1.5rem;
-        }
-
-        /* Confetti/Flakes */
+        /* Confetti */
         .confetti {
             position: absolute;
-            width: 12px;
-            height: 12px;
-            border-radius: 2px;
             z-index: 10;
             pointer-events: none;
+            border-radius: 50%;
         }
 
-        @keyframes confetti-fall {
-            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
 <body>
 
-    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openCard()">
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="startSurprise()">
         <div class="envelope">
             <div class="flap"></div>
             <div class="pocket"></div>
-            <div class="click-me">TAP TO OPEN 🌸</div>
+            <div class="instruction">TAP TO UNWRAP ❤️</div>
             
-            <div class="birthday-card">
-                <p class="title">Happy Birthday</p>
-                <h1 class="target">Mom</h1>
-                <div class="divider"></div>
-                <p class="message">
-                    To the most incredible woman I know. <br>
-                    You make every day brighter. <br>
-                    Wishing you a year full of <br>
-                    love and happiness!
+            <div class="card">
+                <h2>Happy Birthday</h2>
+                <h1>Mom</h1>
+                <div class="line"></div>
+                <p class="text">
+                    You are the heart of our home <br>
+                    and the light in my life. <br>
+                    Wishing you the most <br>
+                    magical day ever!
                 </p>
-                <div class="emoji-footer">🎂 💖 ✨</div>
+                <div style="margin-top: 20px; font-size: 1.5rem;">🌸 🎂 🌸</div>
             </div>
         </div>
     </div>
 
     <script>
-        /* --- JAVASCRIPT LOGIC --- */
-        function openCard() {
+        let audioStarted = false;
+
+        function startSurprise() {
             const wrapper = document.getElementById('envelopeWrapper');
             
-            // Only trigger if not already opened
             if (!wrapper.classList.contains('opened')) {
                 wrapper.classList.add('opened');
                 
-                playBirthdayTune();
-                startConfetti();
+                // Initialize and Play Audio
+                playMelody();
+                
+                // Create Party Flakes
+                for(let i=0; i<70; i++) {
+                    createFlake();
+                }
             }
         }
 
-        function playBirthdayTune() {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playMelody() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioContext();
             
-            // Happy Birthday Frequencies (Simplified)
-            // C4, C4, D4, C4, F4, E4
-            const notes = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63];
-            const durations = [0.3, 0.3, 0.6, 0.6, 0.6, 1.0];
+            // Birthday Tune Frequencies
+            const notes = [
+                261.63, 261.63, 293.66, 261.63, 349.23, 329.63, // Happy birthday to you
+                261.63, 261.63, 293.66, 261.63, 392.00, 349.23  // Happy birthday to you
+            ];
             
-            notes.forEach((freq, index) => {
-                const startTime = audioCtx.currentTime + (index * 0.5);
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+            const timing = [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.8, 3.2, 3.6, 4.0, 4.4, 4.8];
+
+            notes.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
                 
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, startTime);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + timing[i]);
                 
-                gain.gain.setValueAtTime(0, startTime);
-                gain.gain.linearRampToValueAtTime(0.2, startTime + 0.05);
-                gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[index]);
+                gain.gain.setValueAtTime(0, ctx.currentTime + timing[i]);
+                gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + timing[i] + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + timing[i] + 0.4);
                 
                 osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.connect(ctx.destination);
                 
-                osc.start(startTime);
-                osc.stop(startTime + durations[index]);
+                osc.start(ctx.currentTime + timing[i]);
+                osc.stop(ctx.currentTime + timing[i] + 0.5);
             });
         }
 
-        function startConfetti() {
-            const colors = ['#ff8fa3', '#ffccd5', '#d4a373', '#ffd166', '#a2d2ff'];
-            for (let i = 0; i < 60; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.width = (Math.random() * 8 + 6) + 'px';
-                confetti.style.height = confetti.style.width;
-                
-                // Randomize animation
-                const duration = Math.random() * 3 + 2;
-                confetti.style.animation = `confetti-fall ${duration}s linear forwards`;
-                confetti.style.delay = Math.random() * 2 + 's';
-                
-                document.body.appendChild(confetti);
-                
-                // Clean up memory
-                setTimeout(() => confetti.remove(), duration * 1000);
-            }
+        function createFlake() {
+            const flake = document.createElement('div');
+            flake.className = 'confetti';
+            
+            const colors = ['#ff8fa3', '#ffccd5', '#d4a373', '#ffd166', '#ffffff'];
+            const size = Math.random() * 10 + 5 + 'px';
+            
+            flake.style.width = size;
+            flake.style.height = size;
+            flake.style.background = colors[Math.floor(Math.random() * colors.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.top = '-20px';
+            
+            const duration = Math.random() * 3 + 2 + 's';
+            flake.style.animation = `fall ${duration} linear forwards`;
+            flake.style.delay = Math.random() * 2 + 's';
+
+            document.body.appendChild(flake);
+            
+            setTimeout(() => flake.remove(), 5000);
         }
     </script>
 </body>
